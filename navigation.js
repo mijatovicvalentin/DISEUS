@@ -1,15 +1,16 @@
 const pageNames={'':'Mission to Mars',timeline:'Mission timeline',vehicles:'3D vehicle explorer',vehicle:'Spacecraft',math:'Calculations',program:'Cost and risk',parts:'Parts inventory',gallery:'Gallery',files:'Mission files'}
-const sitePages=[...phaseLinks,...craftLinks,...infoLinks,['','Overview'],['math/orbit','Orbital speed and period'],['math/wheel','Artificial gravity'],['math/stores','Life support'],['math/power','Solar field and storage'],['math/entry','Touchdown energy'],['math/cost','Program budget']]
+const sitePages=[...phaseLinks,...craftLinks,...infoLinks,['','Overview']]
+sitePages.push(['math/orbit','Orbital speed and period'],['math/wheel','Artificial gravity'],['math/stores','Life support'],['math/power','Solar field and storage'],['math/entry','Touchdown energy'],['math/cost','Program budget'])
 const input=(label,placeholder)=>`<label class="searchbox">${icon('search')}<input type="search" aria-label="${label}" placeholder="${placeholder}"></label>`
 function search(){
- show(`<div class="searchPanel"><h2 class="dialogHead">Search DISEUS</h2>${input('Search DISEUS','Search pages, reports and parts…')}<div class="results"></div></div>`)
+ show(`<div class="searchPanel"><h2 class="dialogHead">Search DISEUS</h2>${input('Search DISEUS','Search the mission…')}<div class="results"></div></div>`)
  const q=$('dialog input')
  function update(){
  const term=q.value.toLowerCase().trim()
  const list=sitePages.filter(([slug,title])=>(title+' '+slug).toLowerCase().includes(term))
- const titles=library.flatMap((f,i)=>f.title.toLowerCase().includes(term)?[i]:[])
- const matches=term?library.flatMap((f,i)=>!titles.includes(i)&&(f.raw+' '+f.file).toLowerCase().includes(term)?[i]:[]):[]
- const res=navList(list)+[...titles,...matches].map(id=>fileLink(id)).join('')
+ const titles=!studyMode?[]:library.flatMap((f,i)=>f.title.toLowerCase().includes(term)?[i]:[])
+ const matches=studyMode&&term?library.flatMap((f,i)=>!titles.includes(i)&&(f.raw+' '+f.file).toLowerCase().includes(term)?[i]:[]):[]
+ const res=navList(list)+(studyMode?[...titles,...matches].map(id=>fileLink(id)).join(''):'')
  $('.results').innerHTML=res||'<p>No results. Try “orbit” or “solar”.</p>'
  }
  q.oninput=update;update();q.focus()
@@ -19,7 +20,11 @@ function run(){
  if(modal.open)modal.close()
  ;[route='',key='',extra='']=location.hash.replace(/^#\/?/,'').split('/')
  const i=phases.findIndex(p=>p.slug===route)
- document.title='DISEUS | '+(phases[i]?.name||pageNames[route]||library[key]?.title||'Mission explorer')
+ if(!studyMode&&['files','file'].includes(route)){
+   route='math'
+   history.replaceState(null,'','#/math')
+ }
+ document.title='DISEUS | '+(phases[i]?.name||pageNames[route]||(studyMode&&library[key]?.title)||'Mission explorer')
  chrome()
  if(i>=0)phase(i)
  else ({timeline,vehicle:vehicles,vehicles,files,parts,program,math:mathPage,file:reader,gallery:galleryPage}[route]||home)()
