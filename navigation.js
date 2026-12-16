@@ -1,4 +1,4 @@
-const pageNames = { "": "Mission to Mars", timeline: "Mission timeline", vehicles: "3D vehicle explorer", vehicle: "Spacecraft", math: "Calculations", program: "Cost and risk", parts: "Parts inventory", gallery: "Gallery", files: "Mission files" }, sitePages = [...phaseLinks, ...craftLinks, ...infoLinks, ["", "Overview"]];
+const pageNames = { "": "Project Lazarus", timeline: "Mission timeline", vehicles: "3D vehicle explorer", vehicle: "Spacecraft", math: "Calculations", program: "Cost and risk", parts: "Parts inventory", gallery: "Gallery", files: "Mission files" }, sitePages = [...phaseLinks, ...craftLinks, ...infoLinks, ["", "Overview"]];
 sitePages.push(["math/orbit", "Orbital speed and period"], ["math/wheel", "Artificial gravity"], ["math/stores", "Life support"], ["math/power", "Solar field and storage"], ["math/entry", "Touchdown energy"], ["math/cost", "Program budget"]);
 const input = (label, placeholder) => `<label class="searchbox">${icon("search")}<input type="search" aria-label="${label}" placeholder="${placeholder}"></label>`;
 function search() {

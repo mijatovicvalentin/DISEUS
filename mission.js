@@ -47,7 +47,7 @@ const gallery=[
  ['sky','Over the Atlantic','Clouds at sunrise, the backdrop for the ascent sequence.']
 ]
 const scenes=[
- ['pad','Kennedy Space Center, Florida','Earth to Mars','Follow six astronauts from liftoff at Kennedy Space Center to a 180-day stay on the surface of Mars.','launch'],
+ ['pad','Kennedy Space Center, Florida','Project Lazarus','Follow six astronauts from liftoff at Kennedy Space Center to a 180-day stay on the surface of Mars.','launch'],
  ['earth','Low Earth orbit','Earth orbit','Watch the crew taxi enter a 400 km orbit and close the distance to DISEUS.','orbit'],
  ['dock','Forward docking port','Docking','A small crew taxi meets a rotating transfer ship above Earth.','docking'],
  ['ship','DISEUS transfer ship','Deep space','Explore a 75-metre habitat wheel and the 259-day journey to Mars.','transit'],

@@ -45,7 +45,7 @@ function phase(i) {
   main.innerHTML = `<div class="phaseHero">${img(p.photo, p.name)}<div class="wrap">${intro("Mission phase " + pad(i + 1) + " / " + pad(phases.length), p.title, p.lead)}${buttons(A(...special, "button"), watch(p.film, i === 8 ? "Watch recovery" : "Watch scene"))}</div></div>
  <article class="wrap inner">${metrics(p.metrics)}${i === 7 ? '<div id="homeLab"></div>' : ""}${i === 3 ? '<div id="flightpath"></div>' : ""}<div class="columns"><div>${p.sections.map(([t, s], j) => `<h2>${t}</h2><p>${s}</p>${j === 1 ? table(p.table) : ""}`).join("")}
  ${A(next ? next.slug : "program", next ? "Next phase &nbsp; / &nbsp; " + next.name : "Review cost and risk", "waypoints", "button secondary")}</div>
- <aside>${i === 0 ? A("vehicle/assembly", "Assemble the model", "layers", "subtle") : ""}<h3>Mission phases</h3>${phases.map((f, k) => A(f.slug, pad(k + 1) + " &nbsp; " + f.name, "", k === i ? "here" : "")).join("")}</aside></div></article>`, i === 3 && transferPath(), i === 7 && returnExplorer();
+ <aside>${i === 0 ? A("vehicle/assembly", "Assemble the model", "layers", "subtle") : ""}<h3>Mission phases</h3>${phases.map((f, k) => A(f.slug, pad(k + 1) + " &nbsp; " + f.name, "", k === i ? "here" : "")).join("")}</aside></div></article>`, p.slug === "docking" && dockingExplorer(), i === 3 && transferPath(), i === 7 && returnExplorer();
 }
 const loadJS = (src) => new Promise((resolve, reject) => {
   const el = document.createElement("script");
